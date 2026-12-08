@@ -1,1 +1,16 @@
-/* You can add global styles to this file, and also import other style files */
+@import 'leaflet/dist/leaflet.css';
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: #f5f8fa;
+  color: #233746;
+  font-family: Roboto, 'Helvetica Neue', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}

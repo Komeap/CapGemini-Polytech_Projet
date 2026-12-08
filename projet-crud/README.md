@@ -57,3 +57,21 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Frontend TP2 et TP3
+
+Lancer le backend Spring sur le port 8080, puis démarrer le front depuis ce dossier :
+
+```bash
+npm start
+```
+
+Le proxy Angular transmet les appels `/api/**` au backend. Les pages sont accessibles via la
+navigation : `/terrains` et `/utilisateurs` proposent les formulaires CRUD et des tableaux paginés ;
+`/carte` affiche les terrains dont les coordonnées sont au format `latitude, longitude`
+(par exemple `48.8566, 2.3522`).
+
+Les pages `/reservations` et `/connexion` présentent les interfaces demandées, mais restent
+partiellement bloquées par le backend fourni : il n’expose pas d’API de réservation et les
+utilisateurs n’ont pas de mot de passe ni de route d’authentification. Le formulaire de connexion
+est donc volontairement désactivé plutôt que de simuler une authentification non sécurisée.

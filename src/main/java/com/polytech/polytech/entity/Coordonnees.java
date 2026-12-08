@@ -8,11 +8,12 @@ public class Coordonnees {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long identifiant; //
+    private Long identifiant;
 
     @Column(name = "geolocalisation")
-    private String geolocalisation; //
+    private String geolocalisation;
 
+    // constructeur vide par defaut
     public Coordonnees() {}
 
     // Getters et Setters
