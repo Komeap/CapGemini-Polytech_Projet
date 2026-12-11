@@ -1,6 +1,8 @@
 export interface User {
   identifiant?: number;
-  email: string;
-  prenom: string;
   nom: string;
+  prenom: string;
+  email: string;
+  username: string;
+  password: string;
 }
