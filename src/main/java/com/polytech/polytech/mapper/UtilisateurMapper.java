@@ -13,10 +13,10 @@ public interface UtilisateurMapper {
     UtilisateurDto toDto(Utilisateur utilisateur);
 
     @Mapping(target = "identifiant", ignore = true)
-    @Mapping(target = "terrainsReserves", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
     Utilisateur toEntity(UtilisateurDto utilisateurDto);
 
     @Mapping(target = "identifiant", ignore = true)
-    @Mapping(target = "terrainsReserves", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
     void updateEntity(UtilisateurDto utilisateurDto, @MappingTarget Utilisateur utilisateur);
 }

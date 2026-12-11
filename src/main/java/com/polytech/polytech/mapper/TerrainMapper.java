@@ -12,10 +12,10 @@ public interface TerrainMapper {
     TerrainDto toDto(Terrain terrain);
 
     @Mapping(target = "identifiant", ignore = true)
-    @Mapping(target = "utilisateurs", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
     Terrain toEntity(TerrainDto terrainDto);
 
     @Mapping(target = "identifiant", ignore = true)
-    @Mapping(target = "utilisateurs", ignore = true)
+    @Mapping(target = "reservations", ignore = true)
     void updateEntity(TerrainDto terrainDto, @MappingTarget Terrain terrain);
 }

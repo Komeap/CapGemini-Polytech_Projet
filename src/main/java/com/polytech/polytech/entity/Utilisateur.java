@@ -1,51 +1,61 @@
 package com.polytech.polytech.entity;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
 @Table(name = "utilisateur")
 public class Utilisateur {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Long identifiant;
 
-    @Column (name = "Identifiant", nullable = false)
-    private long Identifiant;
+    @Column(name = "nom", nullable = false)
+    private String nom;
 
-    @Column (name = "Nom", nullable = false)
-    private String Nom;
+    @Column(name = "prenom", nullable = false)
+    private String prenom;
 
-    @Column (name = "Prenom", nullable = false)
-    private String Prenom;
+    @Column(name = "mail", nullable = false)
+    private String email;
 
-    @Column (name = "Email")
-    private String Email;
-    
-    // Relation Many-to-Many avec Terrain (Réserve)
-    @ManyToMany
-    @JoinTable(
-        name = "reserve",
-        joinColumns = @JoinColumn(name = "utilisateur_id"),
-        inverseJoinColumns = @JoinColumn(name = "terrain_id")
-    )
+    @Column(name = "username", nullable = false)
+    private String username;
 
-    private List<Terrain> terrainsReserves;
+    @Column(name = "password", nullable = false)
+    private String password;
+
+    @OneToMany(mappedBy = "utilisateur")
+    private List<Reservation> reservations = new ArrayList<>();
 
     public Utilisateur() {}
 
-    // Getters et Setters
-    public Long getIdentifiant() { return Identifiant; }
-    public void setIdentifiant(Long identifiant) { this.Identifiant = identifiant; }
+    public Long getIdentifiant() { return identifiant; }
+    public void setIdentifiant(Long identifiant) { this.identifiant = identifiant; }
 
-    public String getNom() { return Nom; }
-    public void setNom(String nom) { this.Nom = nom; }
+    public String getNom() { return nom; }
+    public void setNom(String nom) { this.nom = nom; }
 
-    public String getPrenom() { return Prenom; }
-    public void setPrenom(String prenom) { this.Prenom = prenom; }
+    public String getPrenom() { return prenom; }
+    public void setPrenom(String prenom) { this.prenom = prenom; }
 
-    public String getEmail() { return Email; }
-    public void setEmail(String email) { this.Email = email; }
+    public String getEmail() { return email; }
+    public void setEmail(String email) { this.email = email; }
 
-    public List<Terrain> getTerrainsReserves() { return terrainsReserves; }
-    public void setTerrainsReserves(List<Terrain> terrainsReserves) { this.terrainsReserves = terrainsReserves; }
+    public String getUsername() { return username; }
+    public void setUsername(String username) { this.username = username; }
+
+    public String getPassword() { return password; }
+    public void setPassword(String password) { this.password = password; }
+
+    public List<Reservation> getReservations() {
+        return reservations;
+    }
+
+    public void setReservations(List<Reservation> reservations) {
+        this.reservations = reservations;
+    }
 }

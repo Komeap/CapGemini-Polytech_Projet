@@ -21,6 +21,10 @@ public class TerrainService {
     }
 
     public TerrainDto creerTerrain(TerrainDto terrainDto) {
+        if (terrainDto.getNom() == null || terrainDto.getNom().isBlank()) {
+            throw new IllegalArgumentException("Le nom du terrain est obligatoire.");
+        }
+        
         Terrain terrain = terrainMapper.toEntity(terrainDto);
         return terrainMapper.toDto(terrainRepository.save(terrain));
     }
@@ -28,6 +32,10 @@ public class TerrainService {
     public TerrainDto recupererParId(Long id) {
         return terrainMapper.toDto(trouverTerrain(id));
     }
+
+    public List<TerrainDto> rechercherParNom(String nom) {
+        return terrainRepository.findByNomContainingIgnoreCase(nom).stream().map(terrainMapper::toDto).collect(Collectors.toList());
+    }   
 
     public List<TerrainDto> recupererTous() {
         return terrainRepository.findAll().stream()

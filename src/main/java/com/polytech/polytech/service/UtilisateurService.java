@@ -22,6 +22,12 @@ public class UtilisateurService {
     }
 
     public UtilisateurDto creer(UtilisateurDto utilisateurDto) {
+        if (utilisateurDto.getEmail() == null || utilisateurDto.getEmail().isBlank()){
+            throw new IllegalArgumentException("L'email est obligatoire.");
+        }
+        if (utilisateurRepository.findByEmail(utilisateurDto.getEmail()).isPresent()){
+            throw new IllegalArgumentException("Cette email est déjà utilisé.");
+        }
         Utilisateur utilisateur = utilisateurMapper.toEntity(utilisateurDto);
         return utilisateurMapper.toDto(utilisateurRepository.save(utilisateur));
     }

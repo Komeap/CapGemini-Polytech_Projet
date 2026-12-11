@@ -3,21 +3,15 @@ package com.polytech.polytech.dto;
 public class CoordonneesDto {
 
     private Long identifiant;
-    private String geolocalisation;
+    private String latitude;
+    private String longitude;
 
-    public Long getIdentifiant() {
-        return identifiant;
-    }
+    public Long getIdentifiant() { return identifiant; }
+    public void setIdentifiant(Long identifiant) { this.identifiant = identifiant; }
 
-    public void setIdentifiant(Long identifiant) {
-        this.identifiant = identifiant;
-    }
+    public String getLatitude() { return latitude; }
+    public void setLatitude(String latitude) { this.latitude = latitude; }
 
-    public String getGeolocalisation() {
-        return geolocalisation;
-    }
-
-    public void setGeolocalisation(String geolocalisation) {
-        this.geolocalisation = geolocalisation;
-    }
+    public String getLongitude() { return longitude; }
+    public void setLongitude(String longitude) { this.longitude = longitude; }
 }

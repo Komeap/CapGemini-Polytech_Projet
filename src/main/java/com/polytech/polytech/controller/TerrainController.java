@@ -35,6 +35,11 @@ public class TerrainController {
         return ResponseEntity.ok(terrainService.recupererTous());
     }
 
+    @GetMapping("/recherche")
+    public ResponseEntity<List<TerrainDto>> rechercherParNom(@RequestParam String nom){
+        return ResponseEntity.ok(terrainService.rechercherParNom(nom));
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<TerrainDto> modifier(
             @PathVariable Long id,
